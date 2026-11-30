@@ -12,7 +12,7 @@ license = "MIT"
 [tool.poetry.dependencies]
 python = ">=3.10,<3.11"
 requests = "^2.32"
-urllib3 = "^2.0.7"
+urllib3 = ">=1.26.20,<3"
 hotglue-singer-sdk = "^1.0.54"
 
 [tool.poetry.group.dev.dependencies]
@@ -35,6 +35,7 @@ requires = [
 env_list = [
     "lint",
     "3.10",
+    "urllib3-1",
 ]
 
 [tool.tox.env_run_base]
@@ -45,6 +46,11 @@ pass_env = [
 ]
 deps = ["pytest>=8,<10", "responses>=0.26,<0.27"]
 commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
+
+[tool.tox.env.urllib3-1]
+description = "test compatibility with urllib3 1.26 used by legacy executor runtimes"
+base_python = ["python3.10"]
+deps = ["pytest>=8,<10", "responses>=0.26,<0.27", "urllib3==1.26.20"]
 
 [tool.tox.env.lint]
 description = "run ruff linter and formatter check"

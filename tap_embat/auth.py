@@ -18,7 +18,6 @@ class EmbatAuthenticator(APIAuthenticatorBase):
         retry = Retry(
             total=4,
             backoff_factor=1,
-            backoff_jitter=0.5,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset({"GET", "POST"}),
             respect_retry_after_header=True,
