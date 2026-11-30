@@ -1,0 +1,107 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embat balance ID. Use it with `GET /balances/{companyId}/{id}` to retrieve this balance directly."
+    },
+    "balance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance of the bank product at the end of `date`, in the product's own currency."
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Calendar day this end-of-day balance corresponds to."
+    },
+    "companyId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embat company ID. You can get them from \"companies\" endpoints."
+    },
+    "product": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Embat product ID."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code of the product."
+        },
+        "product": {
+          "type": "string",
+          "description": "Product name as reported by the bank."
+        },
+        "bankFullName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full legal name of the bank this product belongs to, if known."
+        },
+        "alias": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Custom alias given to the product in Embat, if any."
+        }
+      },
+      "description": "Bank product (account) this balance belongs to."
+    },
+    "accountingCurrency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency `accountingBalance` is expressed in. When not provided by the balance source, Embat uses the company accounting currency (`EUR` if unconfigured)."
+    },
+    "accountingBalance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance converted to the company accounting currency. When not provided by the balance source, Embat copies `balance` if the currencies match or computes it using the exchange rate as of `date`. It can be `null` if a needed rate is unavailable."
+    },
+    "exchangeRate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Exchange rate applied between the product currency and `accountingCurrency`: units of the product currency per 1 unit of `accountingCurrency`. When not provided by the balance source, Embat computes it as of `date`; it can be `null` if no exchange rate is available for that date and currency."
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created date of the entity in the database."
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last updated date of the entity in the database."
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

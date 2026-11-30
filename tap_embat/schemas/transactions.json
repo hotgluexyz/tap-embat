@@ -1,0 +1,310 @@
+{
+  "type": "object",
+  "description": "Transactions response data schema",
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embat transaction ID."
+    },
+    "balance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance of the product (bank account) immediately after this transaction."
+    },
+    "operationDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Date the transaction was recorded (booked) by the bank."
+    },
+    "valueDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Value date of the transaction, used for balance calculations."
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last time this transaction was updated in Embat."
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Date this transaction was created in Embat."
+    },
+    "companyId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embat company ID. You can get them from \"companies\" endpoints."
+    },
+    "additionalInfo": {
+      "type": "object",
+      "description": "Free-form key/value metadata attached to the transaction. For some bank transactions, Embat automatically populates it with the bank-provided concept details (`ownConcept`, `commonConcept`), overriding any value previously set on this field.",
+      "additionalProperties": true
+    },
+    "bank": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the bank holding the product this transaction belongs to."
+    },
+    "concept": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Free-text description of the transaction, as reported by the bank. On `GET /transactions/{companyId}` (list), it is returned as an empty string when the value stored for the transaction is invalid."
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Amount of the transaction, in the product's `currency`."
+    },
+    "accountingAmount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Transaction amount expressed in the company accounting currency."
+    },
+    "exchangeRate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Exchange rate applied between the transaction currency and `accountingCurrency`."
+    },
+    "accountingCurrency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO currency code of `accountingAmount`."
+    },
+    "reconciled": {
+      "type": "boolean",
+      "description": "Whether the transaction has been fully reconciled against accounting entries."
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Booking status reported by the bank: `PENDING` while the transaction has not yet settled, `BOOKED` once confirmed. `null` when the bank reported no status or any other value."
+    },
+    "product": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Embat product ID."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code of the product."
+        },
+        "product": {
+          "type": "string",
+          "description": "Product name as reported by the bank."
+        },
+        "bankFullName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full legal name of the bank this product belongs to, if known."
+        },
+        "alias": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Custom alias given to the product in Embat, if any."
+        }
+      },
+      "description": "Product (bank account) this transaction belongs to."
+    },
+    "sync": {
+      "type": "boolean",
+      "description": "Whether the transaction has been synchronized with your ERP. Use the `sync` filter on `GET /transactions/{companyId}` to fetch transactions still pending synchronization, then confirm them back with `PATCH`."
+    },
+    "attributes": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "description": "Attaches an attribute value to another entity (payment, contact, operation,\ntransaction, accounting entry...).",
+        "properties": {
+          "customId": {
+            "type": "string",
+            "description": "Custom ID of the attribute (see the Attributes endpoints) being set."
+          },
+          "value": {
+            "type": "string",
+            "description": "Display text of the value being set on this entity."
+          },
+          "valueCustomId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Custom ID of one of the attribute's predefined `values`, when the attribute is of type `list`. Leave unset for free-form `string`/`number` attributes."
+          },
+          "parentCustomId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Not used when attaching an attribute value to an entity."
+          }
+        }
+      },
+      "description": "Custom attribute values attached to the transaction."
+    },
+    "categories": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Embat ID of the category this portion of the amount is allocated to."
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount of the transaction allocated to this category."
+          }
+        }
+      },
+      "description": "Breakdown of the transaction amount across categories, for reporting."
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "Free-form labels attached to the transaction. Omitted from the response when the stored value is not a list of labels."
+    },
+    "groupAmount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Transaction amount converted to the company group's shared currency. Only calculated when the company belongs to a group with a shared currency configured, and an exchange rate is available for the transaction date."
+    },
+    "groupExchangeRate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Exchange rate applied to compute `groupAmount`."
+    },
+    "groupCurrency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Company group's shared currency, when configured."
+    },
+    "currencyExchangeData": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "originalAmount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Transaction amount before currency conversion."
+        },
+        "originalCurrency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Currency of `originalAmount`, before conversion."
+        },
+        "grossAmount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Transaction amount after currency conversion, before conversion fees."
+        },
+        "fees": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Fees applied during the currency conversion."
+        }
+      },
+      "description": "Currency conversion details, when the transaction involved one."
+    },
+    "comment": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Free-text comment added to the transaction in Embat."
+    },
+    "reconciliationsIds": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "Embat reconciliation IDs associated with this transaction, when reconciled."
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Embat's automatic classification of the transaction (e.g. `payment`, `fee`, `tax`, `collection`). `null` when the transaction could not be classified."
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
