@@ -1,0 +1,56 @@
+[tool.poetry]
+name = "tap-embat"
+version = "0.0.1"
+description = "Singer tap for Embat bank feeds, built with the Hotglue Singer SDK."
+authors = ["Hotglue"]
+keywords = [
+    "ELT",
+    "embat",
+]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.11"
+requests = "^2.32"
+urllib3 = "^2.0.7"
+hotglue-singer-sdk = "^1.0.54"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8,<10"
+responses = "^0.26"
+ruff = ">=0.15"
+
+[build-system]
+requires = ["poetry-core>=1.0.8"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+tap-embat = "tap_embat.tap:TapEmbat.cli"
+
+[tool.tox]
+requires = [
+    "tox>=4.43",
+    "tox-uv",
+]
+env_list = [
+    "lint",
+    "3.10",
+]
+
+[tool.tox.env_run_base]
+description = "run tests on Python {env_name}"
+runner = "uv-venv-runner"
+pass_env = [
+    "TAP_EMBAT_*",
+]
+deps = ["pytest>=8,<10", "responses>=0.26,<0.27"]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
+
+[tool.tox.env.lint]
+description = "run ruff linter and formatter check"
+skip_install = true
+deps = ["ruff>=0.15"]
+commands = [
+    ["ruff", "check", "."],
+    ["ruff", "format", "--check", "."],
+]

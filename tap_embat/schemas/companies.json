@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Embat company ID. Use it as `companyId` in the rest of the API."
+    },
+    "legalName": {
+      "type": "string",
+      "description": "Company legal name."
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last updated date of the entity in the database"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created date of the entity in the database"
+    },
+    "contact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Phone number of the company's administrative contact."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First name of the company's administrative contact."
+        },
+        "surname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Last name of the company's administrative contact."
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Email address of the company's administrative contact."
+        }
+      },
+      "description": "Company's administrative contact."
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Embat tag ID."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last updated date of the entity in the database"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Created date of the entity in the database"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tag name."
+          }
+        }
+      },
+      "description": "Tags assigned to the company, used for classification in Embat."
+    },
+    "config": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "Company's accounting currency. Defaults to `EUR` when not configured."
+        }
+      },
+      "description": "Company-level configuration, such as the accounting currency."
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

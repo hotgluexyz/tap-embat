@@ -1,0 +1,27 @@
+send_anonymous_usage_stats: false
+project_id: tap-embat
+default_environment: test
+requires_meltano: ">=4.0"
+environments:
+- name: test
+plugins:
+  extractors:
+  - name: tap-embat
+    namespace: tap_embat
+    pip_url: -e .
+    capabilities: [state, catalog, discover, about, stream-maps]
+    settings:
+    - name: email
+    - name: password
+      sensitive: true
+    - name: company_ids
+      kind: array
+    - name: start_date
+      kind: date_iso8601
+    - name: page_size
+      kind: integer
+      value: 500
+    - name: api_url
+      value: https://api.embat.io
+    settings_group_validation:
+    - [email, password]

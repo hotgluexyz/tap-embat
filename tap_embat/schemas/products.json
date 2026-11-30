@@ -1,0 +1,181 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Embat product ID."
+    },
+    "bankId": {
+      "type": "string",
+      "description": "Embat ID of the bank relationship this product belongs to. You can get them from \"banks\" endpoints."
+    },
+    "companyId": {
+      "type": "string",
+      "description": "Embat company ID. You can get them from \"companies\" endpoints."
+    },
+    "accountingCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Accounting account code this product is posted to, if it has been reconciled with one."
+    },
+    "balance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Current balance of the product, in its own `currency`."
+    },
+    "balanceCreditGranted": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total credit limit granted on the product (e.g. for lines of credit)."
+    },
+    "countableBalance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance used for reporting purposes. Defaults to `balance` when the bank does not report a countable balance, or reports it as zero."
+    },
+    "arrangedBalance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Arranged balance of the product (e.g. amount drawn against a credit line), as reported by the bank."
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last time this product was updated in Embat."
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Date this product was created in Embat."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO currency code of the product."
+    },
+    "product": {
+      "type": "string",
+      "description": "Product name as reported by the bank."
+    },
+    "iban": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IBAN or account number identifying the product."
+    },
+    "type": {
+      "type": "string",
+      "description": "Product type reported by the bank, e.g. `checking`, `savings`, `card`, `loan`, `lineofcredit` or `wallet`."
+    },
+    "alias": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Custom alias given to the product in Embat, if any."
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description of the product as reported by the bank."
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Notes attached to the product in Embat. Falls back to `description` when not set."
+    },
+    "bank": {
+      "type": "string",
+      "description": "Identifier of the bank providing this product."
+    },
+    "bankFullName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full legal name of the bank this product belongs to, if known."
+    },
+    "additionalInfo": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true,
+      "description": "Free-form key/value metadata attached to the product."
+    },
+    "hasTransactions": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the product supports bank transactions. Always recomputed by Embat: `true` for `checking`, `lineofcredit`, `card` and `wallet` products, `false` otherwise."
+    },
+    "manual": {
+      "type": "boolean",
+      "description": "Whether the product was added manually, rather than aggregated from a bank connection."
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "Custom tags assigned to the product in Embat."
+    },
+    "financialDetails": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true,
+      "description": "Additional financial detail attributes reported for the product."
+    },
+    "reconciliation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "accountingCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Accounting account code this reconciliation status refers to."
+        },
+        "originalBalanceDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Date up to which the linked accounting account's opening balance has been established in Embat. `null` if the account has not been initialized with an opening balance."
+        }
+      },
+      "description": "Reconciliation status of the accounting account linked to this product via `accountingCode`. `null` when the product has no `accountingCode` or when no accounting account matches it."
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
